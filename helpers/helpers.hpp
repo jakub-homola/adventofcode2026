@@ -70,6 +70,7 @@ void read_lines(std::vector<std::vector<char>> & ret)
         size_t len = strlen(line);
         line[len-1] = '\0';
         if(line[len-2] == '\r') line[len-2] = '\0';
+        while(len > 0 && line[len-1] == '\0') len--;
         ret.emplace_back(line, line + len);
     }
 }
