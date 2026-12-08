@@ -9,7 +9,7 @@ int64_t get_prev_idx(int64_t curr_idx, int64_t pattern_size)
     int64_t n = (1 + sqrt(d)) / 2;
     int64_t next_triangle_num = n * (n+1) / 2;
     n += next_triangle_num - idx_absolute - 1;
-    return n;
+    return n-1;
 }
 
 
@@ -32,24 +32,13 @@ int main()
     int64_t pw_end = pw_start + pw_length;
 
 
-    int pattern_size = str.size();
 
-    int step = 1;
-    while(str.size() < 100 * pattern_size)
-    {
-        for(int i = step - 1; i >= 0; i--)
-        {
-            str.push_back(str[step + i - 1]);
-        }
-        step++;
-    }
-
-    for(int64_t i = pw_start; i < pw_end; i++)
+    for(int64_t i = pw_start-1; i < pw_end-1; i++)
     {
         int64_t j = i;
         while(j >= str.size())
         {
-            j = get_prev_idx(j, pattern_size);
+            j = get_prev_idx(j, str.size());
         }
         printf("%c", str[j]);
     }
